@@ -9,7 +9,7 @@
 <link rel="alternate" hreflang="ja" href="https://ymhrk719.github.io/">
 <link rel="alternate" hreflang="en" href="https://ymhrk719.github.io/en.html">
 <title>Yamabuki Haruki</title>
-<meta name="description" content="Yamabuki Haruki のアプリ紹介ページ。花札 こいこい クラシック、きのこ なあに？、くらげ なあに？、わくせい なあに？など、無料で遊べるアプリを公開しています。">
+<meta name="description" content="Yamabuki Haruki のアプリ紹介ページ。花札 こいこい クラシック、きのこ なあに？、くらげ なあに？、わくせい なあに？、ひらがな カタカナ よみかきなど、無料で遊べるアプリを公開しています。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Yamabuki Haruki">
 <meta property="og:title" content="Yamabuki Haruki">
@@ -19,44 +19,178 @@
 {"@context":"https://schema.org","@type":"WebSite","name":"Yamabuki Haruki","alternateName":"ymhrk719","url":"https://ymhrk719.github.io/"}
 </script>
 <style>
-  body{margin:0;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#faf7f0;color:#333;line-height:1.7}
-  main{max-width:640px;margin:0 auto;padding:48px 20px 64px}
-  h1{font-size:28px;margin:0 0 8px}
-  .lead{color:#666;margin:0 0 32px}
-  .app{display:block;background:#fff;border:1px solid #e5ddcb;border-radius:12px;padding:20px 22px;margin:0 0 16px;text-decoration:none;color:inherit}
-  .app:hover{border-color:#c9b98a}
-  .app h2{font-size:19px;margin:0 0 6px;color:#7a5c14}
+  :root{
+    --ink:#2b2620; --sub:#6f6455; --gold:#b8860b; --gold-d:#7a5c14;
+    --line:#e7dcc4; --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; color:var(--ink); line-height:1.7;
+    font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;
+    background:
+      radial-gradient(600px 300px at 85% -40px, rgba(232,181,49,.22), transparent 60%),
+      radial-gradient(500px 260px at -80px 30%, rgba(232,181,49,.12), transparent 60%),
+      linear-gradient(180deg,#fdfaf3 0%,#faf5e9 55%,#f7f0df 100%);
+    min-height:100vh;
+  }
+  main{max-width:680px;margin:0 auto;padding:40px 20px 64px}
+
+  /* --- 名刺カード --- */
+  .bizcard{
+    position:relative; overflow:hidden;
+    background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(255,251,238,.88));
+    -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+    border:1px solid rgba(255,255,255,.9);
+    border-radius:28px;
+    box-shadow:0 24px 48px -18px rgba(122,92,20,.28), 0 4px 14px rgba(122,92,20,.08), inset 0 1px 0 #fff;
+    padding:28px 28px 24px;
+    margin:0 0 36px;
+  }
+  .bizcard::before{
+    content:""; position:absolute; inset:0 0 auto 0; height:5px;
+    background:linear-gradient(90deg,#e8b531,#f5d76e 45%,#c9930a);
+  }
+  .bizcard::after{
+    content:""; position:absolute; right:-70px; top:-70px; width:210px; height:210px;
+    border-radius:50%; background:radial-gradient(circle,rgba(232,181,49,.28),transparent 65%);
+    pointer-events:none;
+  }
+  .biz-row{display:flex; gap:22px; align-items:flex-start; position:relative; z-index:1}
+  .biz-main{flex:1; min-width:0}
+  .biz-head{display:flex; align-items:center; gap:14px; margin:2px 0 10px}
+  .biz-head img{width:58px;height:58px;border-radius:16px;box-shadow:0 6px 14px rgba(122,92,20,.22); flex:none}
+  .biz-role{font-size:11px; letter-spacing:.22em; font-weight:700; color:var(--gold); margin:0 0 2px}
+  h1{font-size:29px; line-height:1.25; margin:0; letter-spacing:.01em}
+  .biz-tag{color:var(--sub); font-size:15px; margin:0 0 16px}
+  .biz-url{
+    display:inline-flex; align-items:center; gap:7px;
+    font-size:15.5px; font-weight:700; color:var(--ink); text-decoration:none;
+    border-bottom:2px solid rgba(232,181,49,.55); padding-bottom:1px;
+  }
+  .biz-url:hover{color:var(--gold-d)}
+  .biz-url .arrow{color:var(--gold); font-weight:700}
+  .qr{
+    flex:none; text-align:center; background:#fff;
+    border:1px solid var(--line); border-radius:20px;
+    padding:12px 12px 8px;
+    box-shadow:0 10px 22px -10px rgba(122,92,20,.25);
+  }
+  .qr img{display:block; width:118px; height:118px}
+  .qr p{margin:5px 0 2px; font-size:11px; font-weight:600; color:var(--sub); letter-spacing:.04em}
+  @media (max-width:540px){
+    .bizcard{padding:24px 20px 20px}
+    .biz-row{gap:16px}
+    h1{font-size:24px}
+    .qr img{width:96px;height:96px}
+  }
+  @media (max-width:400px){
+    .biz-row{flex-direction:column}
+    .qr{align-self:flex-start}
+  }
+
+  /* --- アプリ一覧 --- */
+  .apps-label{font-size:12px; letter-spacing:.22em; font-weight:700; color:var(--gold); margin:0 0 14px 4px}
+  .app{
+    display:block; background:var(--card); border:1px solid var(--line); border-radius:18px;
+    padding:20px 22px; margin:0 0 14px; text-decoration:none; color:inherit;
+    box-shadow:0 2px 8px rgba(122,92,20,.05);
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  .app:hover{border-color:#c9b98a; transform:translateY(-2px); box-shadow:0 12px 24px -12px rgba(122,92,20,.25)}
+  .app h2{font-size:19px;margin:0 0 6px;color:var(--gold-d)}
   .app p{margin:0;color:#555;font-size:15px}
+
+  .app{display:flex;gap:16px;align-items:flex-start}
+  .app-icon{width:54px;height:54px;border-radius:14px;flex:none;box-shadow:0 3px 10px rgba(43,38,32,.16)}
+
+  .biz-side{display:flex;flex-direction:column;align-items:center;gap:12px;flex:none}
+  .side-icons{display:grid;grid-template-columns:repeat(3,40px);gap:8px}
+  .side-icons a{display:block;line-height:0}
+  .side-icons img{width:40px;height:40px;border-radius:11px;box-shadow:0 3px 8px rgba(43,38,32,.16);transition:transform .15s ease}
+  .side-icons a:hover img{transform:translateY(-2px) scale(1.06)}
+
+  .badges{display:flex;gap:6px;margin:1px 0 7px}
+  .badge{font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--sub);border:1px solid var(--line);background:#fdfaf2;border-radius:999px;padding:1px 9px;line-height:1.5}
   footer{margin-top:40px;color:#999;font-size:13px}
   footer a{color:#999}
 </style>
 </head>
 <body>
 <main>
-  <h1>Yamabuki Haruki</h1>
-  <p class="lead">無料で遊べるアプリを作っています。</p>
+  <section class="bizcard" aria-label="プロフィール">
+    <div class="biz-row">
+      <div class="biz-main">
+        <div class="biz-head">
+          <img src="/apple-touch-icon.png" alt="" width="58" height="58">
+          <div>
+            <p class="biz-role">APP DEVELOPER</p>
+            <h1>Yamabuki Haruki</h1>
+          </div>
+        </div>
+        <p class="biz-tag">無料で遊べるアプリを作っています。こども向けの知育アプリが中心です。</p>
+        <a class="biz-url" href="https://ymhrk719.github.io/">ymhrk719.github.io <span class="arrow">→</span></a>
+      </div>
+      <div class="biz-side">
+        <div class="qr">
+          <img src="qr.svg" alt="ポートフォリオサイト https://ymhrk719.github.io/ のQRコード" width="118" height="118">
+          <p>スマホで読み取り</p>
+        </div>
+        <div class="side-icons">
+          <a href="https://ymhrk719.github.io/hanafuda-koikoi/" title="花札 こいこい クラシック"><img src="icons/icon-hanafuda.png" alt="花札 こいこい クラシック" width="40" height="40"></a>
+          <a href="https://ymhrk719.github.io/kinoko-naani/" title="きのこ なあに？"><img src="icons/icon-kinoko.png" alt="きのこ なあに？" width="40" height="40"></a>
+          <a href="https://ymhrk719.github.io/kurage-naani/" title="くらげ なあに？"><img src="icons/icon-kurage.png" alt="くらげ なあに？" width="40" height="40"></a>
+          <a href="https://ymhrk719.github.io/wakusei-naani/" title="わくせい なあに？"><img src="icons/icon-wakusei.png" alt="わくせい なあに？" width="40" height="40"></a>
+          <a href="https://ymhrk719.github.io/kana-yomikaki/" title="ひらがな カタカナ よみかき"><img src="icons/icon-kana.png" alt="ひらがな カタカナ よみかき" width="40" height="40"></a>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <p class="apps-label">APPS</p>
 
   <a class="app" href="https://ymhrk719.github.io/hanafuda-koikoi/">
-    <h2>花札 こいこい クラシック</h2>
+    <img class="app-icon" src="icons/icon-hanafuda.png" alt="" width="54" height="54">
+    <div>
+      <h2>花札 こいこい クラシック</h2>
+      <div class="badges"><span class="badge">iOS</span><span class="badge">Android</span></div>
     <p>無料で遊べる本格こいこいアプリ。広告動画に中断されず、1910年発行の図版の札で遊べます。</p>
+    </div>
   </a>
-
   <a class="app" href="https://ymhrk719.github.io/kinoko-naani/">
-    <h2>きのこ なあに？</h2>
+    <img class="app-icon" src="icons/icon-kinoko.png" alt="" width="54" height="54">
+    <div>
+      <h2>きのこ なあに？</h2>
+      <div class="badges"><span class="badge">iOS</span><span class="badge">Android</span></div>
     <p>無料で遊べる子ども向けキノコクイズ。キノコの名前を声で答える名前当てゲームと、全72種の水彩イラスト図鑑。</p>
+    </div>
   </a>
-
   <a class="app" href="https://ymhrk719.github.io/kurage-naani/">
-    <h2>くらげ なあに？</h2>
+    <img class="app-icon" src="icons/icon-kurage.png" alt="" width="54" height="54">
+    <div>
+      <h2>くらげ なあに？</h2>
+      <div class="badges"><span class="badge">iOS</span></div>
     <p>無料で遊べる子ども向けクラゲクイズ。クラゲの名前を声で答える名前当てゲームと、全50種のイラスト図鑑。クイズで出会ったクラゲは動画でも見られます。</p>
+    </div>
   </a>
-
   <a class="app" href="https://ymhrk719.github.io/wakusei-naani/">
-    <h2>わくせい なあに？</h2>
+    <img class="app-icon" src="icons/icon-wakusei.png" alt="" width="54" height="54">
+    <div>
+      <h2>わくせい なあに？</h2>
+      <div class="badges"><span class="badge">iOS</span></div>
     <p>無料で遊べる子ども向け天体クイズ。惑星や星の名前を声で答える名前当てゲームと、全36天体のイラスト図鑑。図鑑では、それぞれの天体が回っている動画も見られます。</p>
+    </div>
+  </a>
+  <a class="app" href="https://ymhrk719.github.io/kana-yomikaki/">
+    <img class="app-icon" src="icons/icon-kana.png" alt="" width="54" height="54">
+    <div>
+      <h2>ひらがな カタカナ よみかき</h2>
+      <div class="badges"><span class="badge">iOS</span></div>
+    <p>無料で遊べる子ども向けの文字練習アプリ。ひらがな・カタカナを正しい筆順でなぞって覚え、音を聞いて当てるクイズと図鑑も楽しめます。</p>
+    </div>
   </a>
 
-  <footer>Yamabuki Haruki　<a href="en.html">English</a></footer>
+  <footer>© 2026 Yamabuki Haruki　<a href="en.html">English</a></footer>
 </main>
 </body>
 </html>

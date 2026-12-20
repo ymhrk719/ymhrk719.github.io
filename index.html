@@ -56,6 +56,7 @@
     pointer-events:none;
   }
   .biz-row{display:flex; gap:22px; align-items:flex-start; position:relative; z-index:1}
+  .biz-side{flex:none}
   .biz-main{flex:1; min-width:0}
   .biz-head{display:flex; align-items:center; gap:14px; margin:2px 0 10px}
   .biz-head img{width:58px;height:58px;border-radius:16px;box-shadow:0 6px 14px rgba(122,92,20,.22); flex:none}
@@ -69,6 +70,9 @@
   }
   .biz-url:hover{color:var(--gold-d)}
   .biz-url .arrow{color:var(--gold); font-weight:700}
+  .biz-ig{display:inline-flex; align-items:center; gap:8px; margin-top:8px; font-size:14px; font-weight:700; color:var(--ink); text-decoration:none}
+  .biz-ig img{width:26px;height:26px;border-radius:7px; box-shadow:0 3px 8px rgba(43,38,32,.16)}
+  .biz-ig:hover{color:var(--gold-d)}
   .qr{
     flex:none; text-align:center; background:#fff;
     border:1px solid var(--line); border-radius:20px;
@@ -104,7 +108,7 @@
   .app-icon{width:54px;height:54px;border-radius:14px;flex:none;box-shadow:0 3px 10px rgba(43,38,32,.16)}
 
   .biz-side{display:flex;flex-direction:column;align-items:center;gap:12px;flex:none}
-  .side-icons{display:grid;grid-template-columns:repeat(3,40px);gap:8px}
+  .side-icons{display:grid;grid-template-columns:repeat(3,40px);gap:8px;width:136px}
   .side-icons a{display:block;line-height:0}
   .side-icons img{width:40px;height:40px;border-radius:11px;box-shadow:0 3px 8px rgba(43,38,32,.16);transition:transform .15s ease}
   .side-icons a:hover img{transform:translateY(-2px) scale(1.06)}
@@ -127,8 +131,14 @@
             <h1>Yamabuki Haruki</h1>
           </div>
         </div>
-        <p class="biz-tag">無料で遊べるアプリを作っています。こども向けの知育アプリが中心です。</p>
+        <p class="biz-tag">無料で遊べるスマホアプリを作っています。こども向けの知育アプリが中心です。</p>
         <a class="biz-url" href="https://ymhrk719.github.io/">ymhrk719.github.io <span class="arrow">→</span></a>
+        <br>
+        <a class="biz-ig" href="https://www.instagram.com/yamabuki.haruki.dev/"><img src="icons/icon-instagram.png" alt="" width="26" height="26">Instagram @yamabuki.haruki.dev</a>
+        <br>
+        <a class="biz-ig" href="https://www.threads.net/@yamabuki.haruki.dev"><img src="icons/icon-threads.png" alt="" width="26" height="26">Threads @yamabuki.haruki.dev</a>
+        <br>
+        <a class="biz-ig" href="https://x.com/ymbk_hrk_dev"><img src="icons/icon-x.png" alt="" width="26" height="26">X @ymbk_hrk_dev</a>
       </div>
       <div class="biz-side">
         <div class="qr">

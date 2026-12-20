@@ -63,16 +63,10 @@
   .biz-role{font-size:11px; letter-spacing:.22em; font-weight:700; color:var(--gold); margin:0 0 2px}
   h1{font-size:29px; line-height:1.25; margin:0; letter-spacing:.01em}
   .biz-tag{color:var(--sub); font-size:15px; margin:0 0 16px}
-  .biz-url{
-    display:inline-flex; align-items:center; gap:7px;
-    font-size:15.5px; font-weight:700; color:var(--ink); text-decoration:none;
-    border-bottom:2px solid rgba(232,181,49,.55); padding-bottom:1px;
-  }
-  .biz-url:hover{color:var(--gold-d)}
-  .biz-url .arrow{color:var(--gold); font-weight:700}
-  .biz-ig{display:inline-flex; align-items:center; gap:8px; margin-top:8px; font-size:14px; font-weight:700; color:var(--ink); text-decoration:none}
-  .biz-ig img{width:26px;height:26px;border-radius:7px; box-shadow:0 3px 8px rgba(43,38,32,.16)}
-  .biz-ig:hover{color:var(--gold-d)}
+  .biz-social{display:flex; gap:10px; align-items:center}
+  .biz-social a{display:block; line-height:0}
+  .biz-social img{width:32px;height:32px;border-radius:9px; box-shadow:0 3px 8px rgba(43,38,32,.16); transition:transform .15s ease}
+  .biz-social a:hover img{transform:translateY(-2px) scale(1.06)}
   .qr{
     flex:none; text-align:center; background:#fff;
     border:1px solid var(--line); border-radius:20px;
@@ -132,13 +126,11 @@
           </div>
         </div>
         <p class="biz-tag">I make smartphone apps that are free to play, mainly learning apps for kids.</p>
-        <a class="biz-url" href="https://ymhrk719.github.io/">ymhrk719.github.io <span class="arrow">→</span></a>
-        <br>
-        <a class="biz-ig" href="https://www.instagram.com/yamabuki.haruki.dev/"><img src="icons/icon-instagram.png" alt="" width="26" height="26">Instagram @yamabuki.haruki.dev</a>
-        <br>
-        <a class="biz-ig" href="https://www.threads.net/@yamabuki.haruki.dev"><img src="icons/icon-threads.png" alt="" width="26" height="26">Threads @yamabuki.haruki.dev</a>
-        <br>
-        <a class="biz-ig" href="https://x.com/ymbk_hrk_dev"><img src="icons/icon-x.png" alt="" width="26" height="26">X @ymbk_hrk_dev</a>
+        <div class="biz-social">
+        <a href="https://www.instagram.com/yamabuki.haruki.dev/" title="Instagram @yamabuki.haruki.dev" aria-label="Instagram @yamabuki.haruki.dev"><img src="icons/icon-instagram.png" alt="Instagram" width="32" height="32"></a>
+        <a href="https://www.threads.net/@yamabuki.haruki.dev" title="Threads @yamabuki.haruki.dev" aria-label="Threads @yamabuki.haruki.dev"><img src="icons/icon-threads.png" alt="Threads" width="32" height="32"></a>
+        <a href="https://x.com/ymbk_hrk_dev" title="X @ymbk_hrk_dev" aria-label="X @ymbk_hrk_dev"><img src="icons/icon-x.png" alt="X" width="32" height="32"></a>
+        </div>
       </div>
       <div class="biz-side">
         <div class="qr">
